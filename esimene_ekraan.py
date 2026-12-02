@@ -8,7 +8,7 @@ import sys
 """ekraani loomine"""
 pygame.init()
 pygame.font.init()
-pikkus, kõrgus = 700, 550
+pikkus, kõrgus = 700, 570
 ekraan = pygame.display.set_mode((pikkus, kõrgus))
 font = pygame.font.SysFont('timesnewroman', 35)
 pygame.display.set_caption("Teksti põhine fantaasiamäng")
@@ -50,10 +50,10 @@ def algus_ekraan():
                     
         ekraan.fill((226, 129, 255))
         """suurim ristkülik"""
-        pygame.draw.rect(ekraan,[153, 8, 141],[46, 46, 600, 450], 4)
-        pygame.draw.rect(ekraan,[198, 40, 185],[42, 42, 600, 450], 4)
-        pygame.draw.rect(ekraan,[221, 59, 208],[38, 38, 600, 450], 4)
-        pygame.draw.rect(ekraan,[250, 100, 238],[34, 34, 600, 450], 4)
+        pygame.draw.rect(ekraan,[153, 8, 141],[46, 46, 600, 480], 4)
+        pygame.draw.rect(ekraan,[198, 40, 185],[42, 42, 600, 480], 4)
+        pygame.draw.rect(ekraan,[221, 59, 208],[38, 38, 600, 480], 4)
+        pygame.draw.rect(ekraan,[250, 100, 238],[34, 34, 600, 480], 4)
         
         """ülemine tekst"""
         tekst1 = font.render('Kas soovid mängida?', True,(111, 4, 144))
