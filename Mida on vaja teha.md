@@ -13,4 +13,4 @@
 7. Liikumine - Karoliine
 8. Objektide korjamine - Karoliine 
 10. Tutorial - Karoliine
-11. Nimi *
+11. Nimi - Must loss
