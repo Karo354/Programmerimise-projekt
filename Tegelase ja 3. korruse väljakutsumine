@@ -10,6 +10,14 @@ pygame.display.set_caption("Teksti põhine fantaasiamäng")
 """konstandid"""
 kivi_laius, kivi_kõrgus = 25, 19
 
+"""uus""
+kapp_laius, kapp_kõrgus = 16, 13
+kast_laius, kast_kõrgus = 20, 14
+pink_laius, pink_kõrgus = 25, 14
+post_laius, post_kõrgus = 20, 30
+
+
+
 """pildid"""
 tegelase_pilt = pygame.image.load("tile008.png")
 tegelase_pilt = pygame.transform.scale(tegelase_pilt, (28, 28))
@@ -17,14 +25,50 @@ tegelase_pilt = pygame.transform.scale(tegelase_pilt, (28, 28))
 kivi_pilt = pygame.image.load("tile.tile.png")
 kivi_pilt = pygame.transform.scale(kivi_pilt, (kivi_laius, kivi_kõrgus))
 
-class Kivi:
-    def __init__(self, x, y, pilt2):
-        self.pilt2 = pilt2
-        self.rect = pygame.Rect(0, 0, kivi_laius, kivi_kõrgus)
+"""uus""
+kapp_pilt = pygame.image.load("kapp.png")
+kapp_pilt = pygame.transform.scale(kapp_pilt, (kapp_laius, kapp_kõrgus))
+
+kast_pilt = pygame.image.load("Kast (2).png")
+kast_pilt = pygame.transform.scale(kast_pilt, (kast_laius, kast_kõrgus))
+
+pink_pilt = pygame.image.load("tool.png")
+pink_pilt = pygame.transform.scale(pink_pilt, (pink_laius, pink_kõrgus))
+
+post_pilt = pygame.image.load("post.png")
+post_pilt = pygame.transform.scale(post_pilt, (post_laius, post_kõrgus))
+
+"""uus"""
+class Ese:
+    def __init__(self, x, y, pilt, laius, kõrgus):
+        self.pilt = pilt
+        self.rect = pygame.Rect(0, 0, laius, kõrgus)
         self.rect.topleft = (x, y)
     
     def joonista(self, ekraan):
-        ekraan.blit(self.pilt2, self.rect)
+        ekraan.blit(self.pilt, self.rect)
+
+class Kivi(Ese):
+    def __init__(self, x, y, pilt2):
+        super().__init__(x, y, pilt2, kivi_laius, kivi_kõrgus)
+
+class Kapp(Ese):
+    def __init__(self, x, y, pilt3):
+        super().__init__(x, y, pilt3, kapp_laius, kapp_kõrgus)
+
+class Kast(Ese):
+    def __init__(self, x, y, pilt4):
+        super().__init__(x, y, pilt4, kast_laius, kast_kõrgus)
+
+class Pink(Ese):
+    def __init__(self, x, y, pilt5):
+        super().__init__(x, y, pilt5, pink_laius, pink_kõrgus)
+
+class Post(Ese):
+    def __init__(self, x, y, pilt6):
+        super().__init__(x, y, pilt6, post_laius, post_kõrgus)
+
+
         
 
 class Tegelane:
@@ -40,6 +84,47 @@ class Tegelane:
 
 tegelane = Tegelane(660, 536, tegelase_pilt)
 
+"""uus"""
+
+"""kapid"""
+kapp = Kapp(175, 456, kapp_pilt)
+kapp2 = Kapp(525, 190, kapp_pilt)
+kapp3 = Kapp(660, 380, kapp_pilt)
+kapp4 = Kapp(645, 380, kapp_pilt)
+kapp5 = Kapp(630, 380, kapp_pilt)
+kapp6 = Kapp(190, 456, kapp_pilt)
+kapp7 = Kapp(335, 380, kapp_pilt)
+kapp8 = Kapp(475, 329, kapp_pilt)
+kapp9 = Kapp(25, 247, kapp_pilt)
+kapp10 = Kapp(535, 28, kapp_pilt)
+"""kastid"""
+kast = Kast(655, 465, kast_pilt)
+kast2 = Kast(635, 456, kast_pilt)
+kast3 = Kast(275, 19, kast_pilt)
+kast4 = Kast(655, 114, kast_pilt)
+kast5 = Kast(380, 133, kast_pilt)
+kast6 = Kast(360, 133, kast_pilt)
+kast7 = Kast(25, 304, kast_pilt)
+kast8 = Kast(200, 266, kast_pilt)
+kast9 = Kast(430, 295, kast_pilt)
+kast10 = Kast(380, 462, kast_pilt)
+"""pingid"""
+pink = Pink(25, 456, pink_pilt)
+pink2 = Pink(200, 19, pink_pilt)
+pink3 = Pink(225, 19, pink_pilt)
+pink4 = Pink(420, 456, pink_pilt)
+"""postid"""
+post = Post(655, 178, post_pilt)
+post2 = Post(655, 447, post_pilt)
+post3 = Post(225, 125, post_pilt)
+post4 = Post(25, 370, post_pilt)
+post5 = Post(525, 10, post_pilt)
+post6 = Post(430, 275, post_pilt)
+post7 = Post(25, 9, post_pilt)
+post8 = Post(400, 446, post_pilt)
+
+
+
 def lisa_rida(kivid, x, y, arv, pilt):
     for i in range(arv):
         kivid.append(Kivi(x + i * kivi_laius, y, pilt))
@@ -48,7 +133,9 @@ def lisa_veerg(kivid, x, y, arv, pilt):
     for i in range(arv):
         kivid.append(Kivi(x, y + i * kivi_kõrgus, pilt))
 
-def loo_labürint(pikkus, kõrgus, pilt):
+
+"""uus"""
+def loo_korrus_kolm(pikkus, kõrgus, pilt):
     kivid = []
     
     for x in range(0, pikkus, kivi_laius):
@@ -105,12 +192,57 @@ def loo_labürint(pikkus, kõrgus, pilt):
     
     return kivid
 
-kivid = loo_labürint(pikkus, kõrgus, kivi_pilt)
 
-def sein():
+"""uus"""
+
+kivid = loo_korrus_kolm(pikkus, kõrgus, kivi_pilt)
+
+
+"""uus"""
+
+def sein_3():
     ekraan.fill((72, 71, 72))
     for kivi in kivid:
         kivi.joonista(ekraan)
+
+    """postid"""
+    post.joonista(ekraan)
+    post2.joonista(ekraan)
+    post3.joonista(ekraan)
+    post4.joonista(ekraan)
+    post5.joonista(ekraan)
+    post6.joonista(ekraan)
+    post7.joonista(ekraan)
+    post8.joonista(ekraan)
+    """kapid"""
+    kapp.joonista(ekraan)
+    kapp2.joonista(ekraan)
+    kapp3.joonista(ekraan)
+    kapp4.joonista(ekraan)
+    kapp5.joonista(ekraan)
+    kapp6.joonista(ekraan)
+    kapp7.joonista(ekraan)
+    kapp8.joonista(ekraan)
+    kapp9.joonista(ekraan)
+    kapp10.joonista(ekraan)
+    """kastid"""
+    kast.joonista(ekraan)
+    kast2.joonista(ekraan)
+    kast3.joonista(ekraan)
+    kast4.joonista(ekraan)
+    kast5.joonista(ekraan)
+    kast6.joonista(ekraan)
+    kast7.joonista(ekraan)
+    kast8.joonista(ekraan)
+    kast9.joonista(ekraan)
+    kast10.joonista(ekraan)
+    """pingid"""
+    pink.joonista(ekraan)
+    pink2.joonista(ekraan)
+    pink3.joonista(ekraan)
+    pink4.joonista(ekraan)
+    """ukeavad"""
+    pygame.draw.rect(ekraan, (72, 71, 72),(675, 38, 25, 38), 0)
 
 def game():
     running = True
@@ -120,7 +252,9 @@ def game():
                 running = False
                 
         """taust ja tegelase joonistamine"""
-        sein()
+
+        """uus"""
+        sein_3()
         tegelane.joonista(ekraan)
         pygame.display.update()
     
