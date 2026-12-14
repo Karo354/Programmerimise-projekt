@@ -1,0 +1,357 @@
+"""Oluline info:
+Projekti teema: tekstipõhine fantaasiamäng
+Projekti autorid: Fiona Valkenklau ja Karoliine Torp"""
+
+import sys
+import pygame
+from pygame.locals import *
+
+pygame.init()
+pygame.font.init()
+
+"""Ekraani seaded"""
+pikkus, kõrgus = 700, 570
+ekraan = pygame.display.set_mode((pikkus, kõrgus))
+pygame.display.set_caption("Teksti põhine fantaasiamäng")
+kell = pygame.time.Clock()
+
+"""Akna ikoon(kui fail on olemas)"""
+try:
+    ikoon= pygame.image.load("tuto.png")
+    pygame.display.set_icon(ikoon)
+except pygame.error:
+    pass
+
+"""Värvid"""
+hele= [182, 7, 168]
+tume = [211, 101, 245]
+valge = (255, 255, 255)
+must = (0, 0, 0)
+tausta_varv = (238, 183, 255)
+kasti_varv = (230, 147, 255)
+nupu_varv = (238, 183, 255)
+värv_aktiivne = (218, 151, 239)
+värv_passiivne = kasti_varv
+
+"""Fondid"""
+font_suur = pygame.font.SysFont('timesnewroman', 35)
+font0 = pygame.font.SysFont('timesnewroman', 30)
+font1 = pygame.font.SysFont('timesnewroman', 25)
+font2 = pygame.font.SysFont('timesnewroman', 25)
+
+"""Nuppude asukohad:"""
+
+"""Algusekraani nupud"""
+mängi_nupp = pygame.Rect(150, 250, 150, 50)
+lõpeta_nupp = pygame.Rect(400, 250, 150, 50)
+
+"""Tutorial ja mängu nupud"""
+Nupp_liikumine = pygame.Rect(135, 308, 420, 46)
+Nupp_uksed = pygame.Rect(135, 382, 420, 46)
+Nupp_TAGASI = pygame.Rect(290, 496, 110, 57)
+Nupp_MÄNG = pygame.Rect(290, 496, 110, 57)
+nupp_edasi = pygame.Rect(530, 410, 110, 57)
+nupp_tagasi = pygame.Rect(60, 410, 110, 57)
+
+"""Teksti sisestamine"""
+user_tekst = 'Aa'
+sisestus = pygame.Rect(180, 114, 140, 36)
+active = False
+
+praegune_ekraan = "algus"
+
+"""Algus ekraan"""
+def algus_ekraan():
+    hiir = pygame.mouse.get_pos()
+    ekraan.fill((226, 129, 255))
+    
+    """Raamid"""
+    pygame.draw.rect(ekraan,[153, 8, 141],[46, 46, 600, 480], 4)
+    pygame.draw.rect(ekraan,[198, 40, 185],[42, 42, 600, 480], 4)
+    pygame.draw.rect(ekraan,[221, 59, 208],[38, 38, 600, 480], 4)
+    pygame.draw.rect(ekraan,[250, 100, 238],[34, 34, 600, 480], 4)
+    
+    """Ülemine tekst"""
+    tekst1 = font_suur.render('Kas soovid mängida?', True,(111, 4, 144))
+    ekraan.blit(tekst1, (190, 150))
+    
+    """Nuppude raamid"""
+    pygame.draw.rect(ekraan,[221, 59, 208],[142, 242, 150, 50],4)
+    pygame.draw.rect(ekraan,[153, 8, 141],[146, 246, 150, 50],4)
+    pygame.draw.rect(ekraan,[221, 59, 208],[392, 242, 150, 50],4)
+    pygame.draw.rect(ekraan,[153, 8, 141],[396, 246, 150, 50],4)
+    
+    """Nupud"""
+    pygame.draw.rect(ekraan, hele if mängi_nupp.collidepoint(hiir) else tume, mängi_nupp)
+    pygame.draw.rect(ekraan, hele if lõpeta_nupp.collidepoint(hiir) else tume, lõpeta_nupp)
+    
+    mängi_tekst = font_suur.render("Mängi", True, (111, 4, 144))
+    lõpeta_tekst = font_suur.render("Lõpeta", True,(111, 4, 144))
+    
+    ekraan.blit(mängi_tekst, (180, 257))
+    ekraan.blit(lõpeta_tekst, (425, 257))
+
+"""Tekstikast"""
+def joonista_tekstikast():
+    värv = värv_aktiivne if active else värv_passiivne
+    pygame.draw.rect(ekraan, värv, sisestus, 0)
+    pygame.draw.rect(ekraan, must, sisestus, 2)
+    tekst = font1.render(user_tekst, True, must)
+    ekraan.blit(tekst, (sisestus.x + 5, sisestus.y + 6))
+
+"""Õpetuse menüü"""
+def tutorial_menüü():
+    ekraan.fill(tausta_varv)
+    pygame.draw.rect(ekraan, kasti_varv, [10, 228, 680, 342], 0)
+    
+    tekst1 = font0.render('Vali mida soovid uurida:', True, must)
+    tekstRect1 = tekst1.get_rect()
+    tekstRect1.center = (350, 268)
+    ekraan.blit(tekst1, tekstRect1)
+
+    """Liikumise nupp"""
+    pygame.draw.rect(ekraan, nupu_varv, Nupp_liikumine, 0)
+    tekst2 = font1.render("Liikumine", True, must)
+    ekraan.blit(tekst2, (Nupp_liikumine.x + 160, Nupp_liikumine.y + 9))
+
+    """Uste nupp"""
+    pygame.draw.rect(ekraan, nupu_varv, Nupp_uksed, 0)
+    tekst3 = font1.render("Ukseavad ja küsimused", True, must)
+    ekraan.blit(tekst3, (Nupp_uksed.x + 95, Nupp_uksed.y + 9))
+
+    """Mäng nupp"""
+    pygame.draw.rect(ekraan, nupu_varv, Nupp_MÄNG, 0)
+    tekst4 = font1.render("MÄNG", True, must)
+    ekraan.blit(tekst4, (Nupp_MÄNG.x + 18, Nupp_MÄNG.y + 14))
+
+    pygame.display.update()
+
+"""Õpetus menüü osad"""
+def liikumine_lk1():
+    ekraan.fill(tausta_varv)
+    pygame.draw.rect(ekraan, kasti_varv, [10, 228, 680, 342], 0)
+    
+    tekst5 = font1.render('''
+    Liikumiseks tuleb kirjutada soovitud liikumise suund ekraanil
+    olevasse tekstikasti.
+    Enamasti on antud valik võimalikest liikumise suundadest.
+    Võtame hetkel näiteks liikumissuunad "vasakule" ja "paremale".''', True, must)
+    tekstRect5 = tekst5.get_rect()
+    tekstRect5.center = (340, 291)
+    ekraan.blit(tekst5, tekstRect5)
+
+    pygame.draw.rect(ekraan, nupu_varv, nupp_edasi, 0)
+    tekst6 = font0.render("Edasi", True, must)
+    ekraan.blit(tekst6, (nupp_edasi.x + 20, nupp_edasi.y + 11))
+
+    pygame.draw.rect(ekraan, nupu_varv, Nupp_TAGASI, 0)
+    tekst8 = font1.render("TAGASI", True, must)
+    ekraan.blit(tekst8, (Nupp_TAGASI.x + 10, Nupp_TAGASI.y + 13))
+
+
+def liikumine_lk2():
+    ekraan.fill(tausta_varv)
+    pygame.draw.rect(ekraan, kasti_varv, [10, 228, 680, 342], 0)
+    
+    tekst9 = font2.render('''
+    Liikuda saad kui kirjutad tekstikasti "liigu ...", asendades "..."
+    valitud suunaga.
+    Näiteks: "liigu vasakule".
+    Proovi see üleval tekstikastis läbi.''', True, must)
+    tekstRect9 = tekst9.get_rect()
+    tekstRect9.center = (340, 291)
+    ekraan.blit(tekst9, tekstRect9)
+
+    joonista_tekstikast()
+
+    pygame.draw.rect(ekraan, nupu_varv, nupp_edasi, 0)
+    tekst6 = font0.render("Edasi", True, must)
+    ekraan.blit(tekst6, (nupp_edasi.x + 20, nupp_edasi.y + 11))
+
+    pygame.draw.rect(ekraan, nupu_varv, nupp_tagasi, 0)
+    tekst7 = font0.render("Tagasi", True, must)
+    ekraan.blit(tekst7, (nupp_tagasi.x + 15, nupp_tagasi.y + 11))
+
+
+def liikumine_lk3():
+    ekraan.fill(tausta_varv)
+    pygame.draw.rect(ekraan, kasti_varv, [10, 228, 680, 342], 0)
+    
+    tekst10 = font0.render('''
+    Tegid õpetuse läbi!''', True, must)
+    tekstRect10 = tekst10.get_rect()
+    tekstRect10.center = (335, 291)
+    ekraan.blit(tekst10, tekstRect10)
+
+    pygame.draw.rect(ekraan, nupu_varv, nupp_tagasi, 0)
+    tekst7 = font0.render("Tagasi", True, must)
+    ekraan.blit(tekst7, (nupp_tagasi.x + 15, nupp_tagasi.y + 11))
+
+    pygame.draw.rect(ekraan, nupu_varv, Nupp_TAGASI, 0)
+    tekst8 = font1.render("TAGASI", True, must)
+    ekraan.blit(tekst8, (Nupp_TAGASI.x + 10, Nupp_TAGASI.y + 11))
+
+
+def uksed_lk1():
+    ekraan.fill(tausta_varv)
+    pygame.draw.rect(ekraan, kasti_varv, [10, 228, 680, 342], 0)
+    
+    tekst10 = font1.render('''
+    Selleks, et lossis kinnistest ustest läbi pääseda,
+    on vaja vastata küsimustele. Kõik küsimused on autor
+    J. R. R. Tolkieni raamatute või tema enda kohta.''', True, must)
+    tekstRect10 = tekst10.get_rect()
+    tekstRect10.center = (335, 291)
+    ekraan.blit(tekst10, tekstRect10)
+
+    pygame.draw.rect(ekraan, nupu_varv, nupp_edasi, 0)
+    tekst6 = font0.render("Edasi", True, must)
+    ekraan.blit(tekst6, (nupp_edasi.x + 20, nupp_edasi.y + 11))
+
+    pygame.draw.rect(ekraan, nupu_varv, Nupp_TAGASI, 0)
+    tekst8 = font1.render("TAGASI", True, must)
+    ekraan.blit(tekst8, (Nupp_TAGASI.x + 10, Nupp_TAGASI.y + 11))
+
+
+def uksed_lk2():
+    ekraan.fill(tausta_varv)
+    pygame.draw.rect(ekraan, kasti_varv, [10, 228, 680, 342], 0)
+    
+    tekst11 = font1.render('''
+    Kinnise ukse ette jõudes, tuleb ette küsimus,
+    mis selle ukse juurde kuulub ja valik vastuseid.
+    Igal küsimusel on ainult üks õige vastus.
+    Pärast õigesti vastamist, avaneb uks.''', True, must)
+    tekstRect11 = tekst11.get_rect()
+    tekstRect11.center = (335, 291)
+    ekraan.blit(tekst11, tekstRect11)
+    
+
+    pygame.draw.rect(ekraan, nupu_varv, nupp_edasi, 0)
+    tekst6 = font0.render("Edasi", True, must)
+    ekraan.blit(tekst6, (nupp_edasi.x + 20, nupp_edasi.y + 11))
+
+    pygame.draw.rect(ekraan, nupu_varv, nupp_tagasi, 0)
+    tekst7 = font0.render("Tagasi", True, must)
+    ekraan.blit(tekst7, (nupp_tagasi.x + 15, nupp_tagasi.y + 11))
+
+
+def uksed_lk3():
+    ekraan.fill(tausta_varv)
+    pygame.draw.rect(ekraan, kasti_varv, [10, 228, 680, 342], 0)
+    
+    tekst12 = font0.render('''Tegid õpetuse läbi!''', True, must)
+    tekstRect12 = tekst12.get_rect()
+    tekstRect12.center = (335, 291)
+    ekraan.blit(tekst12, tekstRect12)
+
+    pygame.draw.rect(ekraan, nupu_varv, nupp_tagasi, 0)
+    tekst7 = font0.render("Tagasi", True, must)
+    ekraan.blit(tekst7, (nupp_tagasi.x + 15, nupp_tagasi.y + 11))
+
+    pygame.draw.rect(ekraan, nupu_varv, Nupp_TAGASI, 0)
+    tekst8 = font1.render("TAGASI", True, must)
+    ekraan.blit(tekst8, (Nupp_TAGASI.x + 10, Nupp_TAGASI.y + 11))
+
+def joonista_mäng():
+    ekraan.fill(must)
+    tekst2 = font_suur.render("Mäng käivitatud", True, valge)
+    ekraan.blit(tekst2, (200, 350))
+
+while True:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            pygame.quit()
+            sys.exit()
+            
+        if praegune_ekraan == "algus":
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if mängi_nupp.collidepoint(event.pos):
+                    praegune_ekraan = "tutorial_menüü"
+                elif lõpeta_nupp.collidepoint(event.pos):
+                    pygame.quit()
+                    sys.exit()
+
+        elif praegune_ekraan == "tutorial_menüü":
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if Nupp_liikumine.collidepoint(event.pos):
+                    praegune_ekraan = "liikumine1"
+                elif Nupp_uksed.collidepoint(event.pos):
+                    praegune_ekraan = "uksed1"
+                elif Nupp_MÄNG.collidepoint(event.pos):
+                    praegune_ekraan = "mäng"
+
+        elif praegune_ekraan == "liikumine1":
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if Nupp_TAGASI.collidepoint(event.pos):
+                    praegune_ekraan = "tutorial_menüü"
+                elif nupp_edasi.collidepoint(event.pos):
+                    praegune_ekraan = "liikumine2"
+
+        elif praegune_ekraan == "liikumine2":
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if nupp_edasi.collidepoint(event.pos):
+                    praegune_ekraan = "liikumine3"
+                elif nupp_tagasi.collidepoint(event.pos):
+                    praegune_ekraan = "liikumine1"
+                active = sisestus.collidepoint(event.pos)
+            elif event.type == pygame.KEYDOWN and active:
+                if event.key == pygame.K_BACKSPACE:
+                    user_tekst = user_tekst[:-1]
+                else:
+                    user_tekst += event.unicode
+
+        elif praegune_ekraan == "liikumine3":
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if Nupp_TAGASI.collidepoint(event.pos):
+                    praegune_ekraan = "tutorial_menüü"
+                elif nupp_tagasi.collidepoint(event.pos):
+                    praegune_ekraan = "liikumine2"
+
+        elif praegune_ekraan == "uksed1":
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if Nupp_TAGASI.collidepoint(event.pos):
+                    praegune_ekraan = "tutorial_menüü"
+                elif nupp_edasi.collidepoint(event.pos):
+                    praegune_ekraan = "uksed2"
+
+        elif praegune_ekraan == "uksed2":
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if nupp_edasi.collidepoint(event.pos):
+                    praegune_ekraan = "uksed3"
+                elif nupp_tagasi.collidepoint(event.pos):
+                    praegune_ekraan = "uksed1"
+                active = sisestus.collidepoint(event.pos)
+            elif event.type == pygame.KEYDOWN and active:
+                if event.key == pygame.K_BACKSPACE:
+                    user_tekst = user_tekst[:-1]
+                else:
+                    user_tekst += event.unicode
+
+        elif praegune_ekraan == "uksed3":
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if nupp_tagasi.collidepoint(event.pos):
+                    praegune_ekraan = "uksed2"
+                elif Nupp_TAGASI.collidepoint(event.pos):
+                    praegune_ekraan = "tutorial_menüü"
+                    
+    if praegune_ekraan == 'algus':
+        algus_ekraan()
+    elif praegune_ekraan == 'tutorial_menüü':
+        tutorial_menüü()
+    elif praegune_ekraan == 'liikumine1':
+        liikumine_lk1()
+    elif praegune_ekraan == 'uksed1':
+        uksed_lk1()
+    elif praegune_ekraan == 'liikumine2':
+        liikumine_lk2()
+    elif praegune_ekraan == 'liikumine3':
+        liikumine_lk3()
+    elif praegune_ekraan == 'uksed2':
+        uksed_lk2()
+    elif praegune_ekraan == 'uksed3':
+        uksed_lk3()
+    elif praegune_ekraan == 'mäng':
+        joonista_mäng()
+
+    pygame.display.flip()
