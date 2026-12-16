@@ -567,7 +567,7 @@ def täida_käsk_3(käsk):
     tx, ty = tegelane_3.rect.centerx, tegelane_3.rect.centery
     dx, dy = 0.0, 0.0
 
-    if suund in ("left", "vasakule", "vasak", "a"):
+    if suund in ("left", "vasakule", "vasak"):
         if 200 <= tx <= 500 and 0 <= ty <= 100:
             dx = -2 * vahemaa
         elif 100 <= tx <= 200 and 0 <= ty <= 150:
@@ -590,7 +590,7 @@ def täida_käsk_3(käsk):
             dx = -2 * vahemaa
         else:
             dx = -vahemaa
-    elif suund in ("right", "paremale", "parem", "d"):
+    elif suund in ("right", "paremale", "parem"):
         if 200 <= tx <= 500 and 0 < ty < 100:
             dx = 2 * vahemaa
         elif 100 <= tx <= 200 and 0 < ty < 150:
@@ -613,7 +613,7 @@ def täida_käsk_3(käsk):
             dx = 2 * vahemaa
         else:
             dx = vahemaa
-    elif suund in ("up", "üles", "ules", "w"):
+    elif suund in ("up", "üles", "ules"):
         if 0 < tx <= 100 and 0 < ty <= 150:
             dy = -2 * vahemaa
         elif 500 <= tx <= 700 and 0 <= ty <= 100:
@@ -624,7 +624,7 @@ def täida_käsk_3(käsk):
             dy = -2 * vahemaa
         else:
             dy = -vahemaa
-    elif suund in ("down", "alla", "s"):
+    elif suund in ("down", "alla"):
         if 0 < tx < 100 and 0 < ty < 150:
             dy = 2 * vahemaa
         elif 500 <= tx <= 700 and 0 <= ty <= 100:
@@ -638,9 +638,9 @@ def täida_käsk_3(käsk):
     else:
         return f"Tundmatu suund: {suund}"
 
-    if suund in ("vasak", "vasakule", "left", "a"):
+    if suund in ("vasak", "vasakule", "left"):
         tegelane_3.määra_vaade("vasak")
-    elif suund in ("parem", "paremale", "right", "d"):
+    elif suund in ("parem", "paremale", "right"):
         tegelane_3.määra_vaade("parem")
 
     tegelane_3.sea_siht(dx, dy)
@@ -663,7 +663,7 @@ def täida_käsk_2(käsk):
         
     tx, ty = tegelane_2.rect.centerx, tegelane_2.rect.centery    
     dx, dy = 0.0, 0.0
-    if suund in ("left", "vasakule", "vasak", "a"):
+    if suund in ("left", "vasakule", "vasak"):
         if 0 <= tx <= 500 and 0 <= ty <= 100:
             dx = -3*vahemaa
         elif 0 < tx <= 350 and 250 <= ty <= 550:
@@ -674,7 +674,7 @@ def täida_käsk_2(käsk):
             dx = -2*vahemaa
         else:
             dx = -vahemaa
-    elif suund in ("right", "paremale", "parem", "d"):
+    elif suund in ("right", "paremale", "parem"):
         if 0 <= tx <= 500 and 0 < ty < 100:
             dx = 3*vahemaa
         elif 0 < tx <= 350 and 250 <= ty <= 550:
@@ -685,7 +685,7 @@ def täida_käsk_2(käsk):
             dx = 2*vahemaa
         else:
             dx = vahemaa
-    elif suund in ("up", "üles", "ules", "w"):
+    elif suund in ("up", "üles", "ules"):
         if 0 <= tx <= 350 and 250 <= ty <= 550:
             dy = -2*vahemaa
         elif 500 <= tx <= 700 and 50 <= ty <= 200:
@@ -696,7 +696,7 @@ def täida_käsk_2(käsk):
             dy = -3*vahemaa
         else:
             dy = -vahemaa
-    elif suund in ("down", "alla", "s"):
+    elif suund in ("down", "alla"):
         if 0 <= tx <= 350 and 250 <= ty <= 550:
             dy = 2*vahemaa
         elif 500 <= tx <= 700 and 50 <= ty <= 200:
@@ -735,7 +735,7 @@ def täida_käsk_1(käsk):
         
     tx, ty = tegelane_1.rect.centerx, tegelane_1.rect.centery    
     dx, dy = 0.0, 0.0
-    if suund in ("left", "vasakule", "vasak", "a"):
+    if suund in ("left", "vasakule", "vasak"):
         if 0 < tx <= 450 and 100 <= ty <= 200:
             dx = -3*vahemaa
         elif 150 <= tx <= 550 and 0 <= ty <= 100:
@@ -752,7 +752,7 @@ def täida_käsk_1(käsk):
             dx = -2*vahemaa
         else:
             dx = -vahemaa
-    elif suund in ("right", "paremale", "parem", "d"):
+    elif suund in ("right", "paremale", "parem"):
         if 0 < tx <= 450 and 100 <= ty <= 200:
             dx = 3*vahemaa
         elif 150 <= tx <= 550 and 0 <= ty <= 100:
@@ -769,7 +769,7 @@ def täida_käsk_1(käsk):
             dx = 2*vahemaa      
         else:
             dx = vahemaa
-    elif suund in ("up", "üles", "ules", "w"):
+    elif suund in ("up", "üles", "ules"):
         if 0 <= tx <= 400 and 200 <= ty <= 550:
             dy = -3*vahemaa
         elif 450 <= tx <= 550 and 200 <= ty <= 600:
@@ -778,7 +778,7 @@ def täida_käsk_1(käsk):
             dy = -2*vahemaa
         else:
             dy = -vahemaa
-    elif suund in ("down", "alla", "s"):
+    elif suund in ("down", "alla"):
         if 0 <= tx <= 400 and 200 <= ty <= 550:
             dy = 3*vahemaa
         elif 450 <= tx <= 550 and 200 <= ty <= 600:
