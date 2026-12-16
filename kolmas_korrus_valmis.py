@@ -9,12 +9,12 @@ ekraan = pygame.display.set_mode((pikkus, kõrgus))
 pygame.display.set_caption("Teksti põhine fantaasiamäng")
 clock = pygame.time.Clock()
 font = pygame.font.Font(None, 26)
-font1 = pygame.font.SysFont('timesnewroman', 35)
-font2 = pygame.font.SysFont('timesnewroman', 25)
+font_suur = pygame.font.SysFont('timesnewroman', 35)
+font1 = pygame.font.SysFont('timesnewroman', 25)
 
 """küsimustiku värvid"""
-tume= (182, 7, 168)
-hele = (211, 101, 245)
+tume= [182, 7, 168]
+hele = [211, 101, 245]
 must = (0, 0, 0)
 valge = (255, 255, 255)
 
@@ -52,7 +52,7 @@ pink_pilt = pygame.transform.scale(pink_pilt, (pink_laius, pink_kõrgus))
 post_pilt = pygame.image.load("post.png")
 post_pilt = pygame.transform.scale(post_pilt, (post_laius, post_kõrgus))
 
-"""uus"""
+"""Klassid"""
 class Ese:
     def __init__(self, x, y, pilt, laius, kõrgus):
         self.pilt = pilt
@@ -521,18 +521,18 @@ def ava_quiz(ekraan, küsimuse_id=0):
 def joonista_küsimustik(ekraan, küsimuse_tekst, valikud, hiir, tagasiside):
     ekraan.fill(hele)
 
-    tekst1 = font1.render(küsimuse_tekst, True, valge)
+    tekst1 = font_suur.render(küsimuse_tekst, True, valge)
     tekstRect1 = tekst1.get_rect(center=(pikkus // 2, 100))
     ekraan.blit(tekst1, tekstRect1)
 
     for i, nupp in enumerate(vastuste_nupud):
         pygame.draw.rect(ekraan, tume if nupp.collidepoint(hiir) else valge, nupp)
-        valiku_pind = font2.render(valikud[i], True, must)
+        valiku_pind = font1.render(valikud[i], True, must)
         valiku_rect = valiku_pind.get_rect(center=nupp.center)
         ekraan.blit(valiku_pind, valiku_rect)
 
     if tagasiside:
-        teate_pind = font1.render(tagasiside, True, valge)
+        teate_pind = font_suur.render(tagasiside, True, valge)
         teate_rect = teate_pind.get_rect(center=(pikkus // 2, 370))
         ekraan.blit(teate_pind, teate_rect)
 
