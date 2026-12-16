@@ -465,7 +465,7 @@ küsimuste_alad_3 = [pygame.Rect(100, 437, 50, 19),
 
 """Kolmanda korruse küsimused"""
 küsimused_3 = [
-    ["Kellena töötas J.R.R. Tolkien?", ["Inglise keele õpetaja", "Keemik", "Füüsika õpetaja", "Koristajana"], 0],
+    ["Kellena töötas J.R.R. Tolkien?", ["Inglise keele õppejõuna", "Keemikuna", "Füüsika õppejõuna", "Koristajana"], 0],
     ["Mis on teoses 'Kääbik' oleva draakoni nimi?", ["Frodo", "Elrond", "Smaug", "Gandalf"], 2],
     ["Mitu liiget oli Sõrmuste vennaskonnas?", ["3", "9", "6", "8"], 1]
 ]
@@ -540,7 +540,7 @@ def joonista_küsimustik(ekraan, küsimuse_tekst, valikud, hiir, tagasiside):
 def game():
     praegune_korrus = "Kolmas korrus"
     käsu_tekst = ""
-    teade = "Kirjuta käsk ja vajuta Enter (nt 'liigu vasakule' või 'vasakule')"
+    teade = "Kirjuta käsk ja vajuta Enter"
     
     running = True
     while running:
