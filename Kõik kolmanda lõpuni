@@ -1,6 +1,14 @@
 """Oluline info:
-Projekti teema: tekstipõhine fantaasiamäng
-Projekti autorid: Fiona Valkenklau ja Karoliine Torp"""
+Projekti teema: luua tekstipõhine fantaasiamäng, milles tuleb võitmiseks vastata 9 küsimusele ja edukalt navigeerida lossi kolm korrust.
+Projekti autorid: Fiona Valkenklau ja Karoliine Torp
+Projekti allikad:
+https://www.rapidtables.com/web/color/RGB_Color.html?color=DA97EF
+https://www.pygame.org/
+https://www.youtube.com/watch?v=0tt_VP-aias
+https://www.youtube.com/watch?v=75rTWlZEKgQ
+https://www.youtube.com/watch?v=BwWHXN2rZHQ
+https://opensource.com/article/17/12/game-python-add-a-player
+https://www.geeksforgeeks.org/python/how-to-create-buttons-in-a-game-using-pygame/"""
 
 import sys
 import time
