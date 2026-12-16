@@ -1,0 +1,37 @@
+import pygame
+import sys
+
+"""ekraani loomine"""
+pygame.init()
+pygame.font.init()
+pikkus, kõrgus = 700, 570
+ekraan = pygame.display.set_mode((pikkus, kõrgus))
+font = pygame.font.SysFont("timesnewroman", 35)
+pygame.display.set_caption("Teksti põhine fantaasiamäng")
+
+
+def võidu_ekraan():
+  while True:
+    """sündmused"""
+    for event in pygame.event.get():
+      if event.type == pygame.QUIT:
+        pygame.quit()
+        sys.exit()
+
+    ekraan.fill((226, 129, 255))
+
+    """suurim ristkülik"""
+    pygame.draw.rect(ekraan, [153, 8, 141], [46, 46, 600, 480], 4)
+    pygame.draw.rect(ekraan, [198, 40, 185], [42, 42, 600, 480], 4)
+    pygame.draw.rect(ekraan, [221, 59, 208], [38, 38, 600, 480], 4)
+    pygame.draw.rect(ekraan, [250, 100, 238], [34, 34, 600, 480], 4)
+
+    """tekst"""
+    tekst = font.render("Palju õnne, oled võitnud!", True, (111, 4, 144))
+    tekst_rect = tekst.get_rect(center=(pikkus // 2, kõrgus // 2))
+    ekraan.blit(tekst, tekst_rect)
+
+    pygame.display.update()
+
+
+võidu_ekraan()
